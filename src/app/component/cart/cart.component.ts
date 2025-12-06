@@ -42,7 +42,11 @@ export class CartComponent implements OnInit, OnDestroy {
   }
 
   removeItem(id: number): void {
+    const product = this.cartProducts.find(p => p.id === id);
     this.cartService.remove(id);
+    if (product) {
+      alert(`${product.name} has been removed from your cart.`);
+    }
   }
 
   trackByProductId(index: number, item: Product): number {
