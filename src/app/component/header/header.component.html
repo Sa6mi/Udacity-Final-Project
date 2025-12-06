@@ -1,0 +1,13 @@
+<header class="header-bar">
+    <div class="header-inner">
+        <div class="header-title">{{ title }}</div>
+        <nav class="nav-links">
+            <a routerLink="/" class="nav-link">Product List</a>
+            <a routerLink="shopping-cart" class="nav-link cart-link">
+                <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+                <span class="cart-label">Cart</span>
+                <span class="cart-badge" aria-label="Items in cart">{{ cartCount$ | async }}</span>
+            </a>
+        </nav>
+    </div>
+</header>

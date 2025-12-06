@@ -1,0 +1,55 @@
+<ng-container *ngIf="cartProducts.length > 0; else showEmptyState">
+  <section class="cart-page">
+    <article class="cart-list">
+      <ng-container *ngFor="let item of cartProducts; trackBy: trackByProductId">
+        <div class="cart-row">
+          <figure class="cart-image-wrapper">
+            <img [src]="item.url" [alt]="item.name" class="cart-image" />
+          </figure>
+
+          <section class="cart-info">
+            <h3 class="cart-name">{{ item.name }}</h3>
+            <p class="cart-price">{{ item.price | currency:'ILS' }}</p>
+
+            <div class="cart-control">
+              <label class="cart-label" [attr.for]="'quantity-' + item.id">Quantity:</label>
+              <select
+                [id]="'quantity-' + item.id"
+                class="cart-select form-select"
+                [(ngModel)]="item.amount"
+                (ngModelChange)="onQuantityChange($event, item)"
+                [ngModelOptions]="{ standalone: true }"
+              >
+                <option *ngFor="let qty of quantityOptions" [value]="qty">
+                  {{ qty }}
+                </option>
+              </select>
+            </div>
+
+            <button
+              type="button"
+              (click)="removeItem(item.id)"
+              class="cart-remove btn btn-primary"
+              [attr.aria-label]="'Remove ' + item.name">
+              Remove
+            </button>
+          </section>
+        </div>
+      </ng-container>
+
+      <footer class="cart-summary">
+        <strong>Total: {{ totalPrice | currency:'ILS' }}</strong>
+      </footer>
+    </article>
+
+    <aside class="cart-checkout">
+      <app-checkout-form (userInfo)="onSubmit($event)"></app-checkout-form>
+    </aside>
+  </section>
+</ng-container>
+
+<ng-template #showEmptyState>
+  <section class="warning-message">
+    <p>Your cart is empty. <a routerLink="/">Browse products</a> to get started.</p>
+  </section>
+</ng-template>
